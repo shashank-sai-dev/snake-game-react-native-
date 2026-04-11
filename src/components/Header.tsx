@@ -27,9 +27,6 @@ const Header: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.brandRow}>
-        <Text style={styles.brandText}>NOKIA</Text>
-      </View>
       <View style={styles.scoreRow}>
         <View style={styles.scoreBlock}>
           <Text style={styles.scoreLabel}>SCORE</Text>
@@ -59,16 +56,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 8,
     paddingBottom: 12,
-  },
-  brandRow: {
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  brandText: {
-    fontSize: 16,
-    fontWeight: '900',
-    color: Colors.textSecondary,
-    letterSpacing: 6,
   },
   scoreRow: {
     flexDirection: 'row',

@@ -4,7 +4,7 @@ export const CELL_SIZE = 15; // Each cell is 15x15 pixels
 export const BOARD_SIZE = GRID_SIZE * CELL_SIZE; // Total board size
 
 // Game speed (ms between ticks)
-export const GAME_SPEED = 150;
+export const GAME_SPEED = 250;
 
 // Directions as [dx, dy]
 export const Direction = {

@@ -1,29 +1,34 @@
-// Nokia-inspired retro color palette
+// Ultra-Premium Midnight & Neon Palette
 export const Colors = {
-  // Nokia LCD screen colors
-  screenBg: '#9BBC0F', // Classic Nokia green LCD background
-  screenBgDark: '#8BAC0F', // Slightly darker grid line
-  snakeBody: '#0F380F', // Dark green for snake body
-  snakeHead: '#306230', // Slightly lighter for head
-  food: '#0F380F', // Same dark green for food (monochrome feel)
+  // Ultra-Vibrant LCD Screen
+  screenBg: '#A4E61D', // More vibrant "Neon" Nokia Green
+  screenBgDark: '#8AC617', 
+  
+  // Sharp Black Pixels
+  snakeBody: '#081C08', 
+  snakeHead: '#081C08', 
+  food: '#081C08', 
 
-  // Phone body colors
-  phoneBg: '#2C2C34', // Dark charcoal phone body
-  phoneFrame: '#1A1A22', // Darker frame border
-  phoneAccent: '#3D3D48', // Lighter accent for buttons area
+  // Midnight Matte Body
+  phoneBg: '#1A1A1D', // Deep Matte Charcoal
+  phoneFrame: '#333333',
+  phoneAccent: '#2D2D30',
 
-  // Button colors
-  buttonBg: '#3A3A44', // Button background
-  buttonActive: '#4A4A56', // Button pressed state
-  buttonText: '#CCCCCC', // Button text color
-  dpadBg: '#2A2A32', // D-pad background
-  dpadActive: '#4CAF50', // D-pad active state (green accent)
+  // Premium Glossy Buttons
+  buttonBg: '#2A2A2E',
+  buttonActive: '#3A3A3F',
+  buttonText: '#A4E61D', // Arrows match the neon screen
+  dpadBg: '#212124',
+  dpadActive: '#A4E61D',
 
-  // UI colors
+  // Professional UI
   textPrimary: '#FFFFFF',
-  textSecondary: '#AAAAAA',
-  scoreBg: '#1E1E26',
-  gameOverOverlay: 'rgba(15, 56, 15, 0.85)',
-  accentGreen: '#4CAF50',
-  accentRed: '#FF5252',
+  textSecondary: '#888888',
+  scoreBg: '#252528',
+  gameOverOverlay: 'rgba(8, 28, 8, 0.9)',
+  accentGreen: '#A4E61D',
+  accentRed: '#FF3B30',
+  
+  // App Background: Deep Gradient Base
+  appBg: '#0F0F12', 
 };
