@@ -1,53 +1,90 @@
 import React from 'react';
 import {View, StyleSheet} from 'react-native';
-import {CELL_SIZE, Colors} from '../constants';
+import {CELL_SIZE, Colors, DirectionType} from '../constants';
 
 interface CellProps {
   type: 'empty' | 'snake_head' | 'snake_body' | 'food';
+  direction?: DirectionType;
+  index?: number;
+  isLast?: boolean;
 }
 
 /**
- * A single cell on the game board.
- * Renders differently based on type (empty, snake head, snake body, food).
+ * Authentic Nokia Snake Cell
+ * Optimized to show individual "pixels" with gaps for that classic look.
  */
-const Cell: React.FC<CellProps> = React.memo(({type}) => {
+const Cell: React.FC<CellProps> = React.memo(({type, direction}) => {
   const getCellStyle = () => {
     switch (type) {
       case 'snake_head':
-        return styles.snakeHead;
       case 'snake_body':
-        return styles.snakeBody;
+        return styles.snakePixel;
       case 'food':
-        return styles.food;
+        return styles.foodPixel;
       default:
         return styles.empty;
     }
   };
 
-  return <View style={[styles.cell, getCellStyle()]} />;
+  const getEyeStyles = () => {
+    if (!direction) return styles.eyeContainerVertical;
+    if (direction.x !== 0) return styles.eyeContainerVertical;
+    return styles.eyeContainerHorizontal;
+  };
+
+  return (
+    <View style={styles.cell}>
+      <View style={[getCellStyle()]}>
+        {type === 'snake_head' && (
+          <View style={getEyeStyles()}>
+            <View style={styles.eye} />
+            <View style={styles.eye} />
+          </View>
+        )}
+      </View>
+    </View>
+  );
 });
 
 const styles = StyleSheet.create({
   cell: {
     width: CELL_SIZE,
     height: CELL_SIZE,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'transparent',
   },
   empty: {
     backgroundColor: 'transparent',
   },
-  snakeHead: {
-    backgroundColor: Colors.snakeHead,
-    borderRadius: 2,
-  },
-  snakeBody: {
+  snakePixel: {
     backgroundColor: Colors.snakeBody,
-    borderRadius: 1,
-    margin: 0.5,
+    width: CELL_SIZE - 1.5, // Creates a small gap between segments
+    height: CELL_SIZE - 1.5,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  food: {
-    backgroundColor: Colors.food,
-    borderRadius: CELL_SIZE / 2,
-    margin: 1,
+  foodPixel: {
+    backgroundColor: Colors.snakeBody,
+    width: CELL_SIZE / 2, // Small pixel for food
+    height: CELL_SIZE / 2,
+  },
+  eyeContainerVertical: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    width: '100%',
+    paddingHorizontal: 1,
+  },
+  eyeContainerHorizontal: {
+    flexDirection: 'column',
+    justifyContent: 'space-around',
+    height: '100%',
+    paddingVertical: 1,
+  },
+  eye: {
+    width: 2,
+    height: 2,
+    backgroundColor: Colors.screenBg, // Eye "hole"
   },
 });
 

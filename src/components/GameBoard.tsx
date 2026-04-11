@@ -4,39 +4,51 @@ import {GRID_SIZE, BOARD_SIZE, CELL_SIZE, Colors} from '../constants';
 import {useAppSelector} from '../store';
 import Cell from './Cell';
 
+interface CellInfo {
+  type: 'empty' | 'snake_head' | 'snake_body' | 'food';
+}
+
 /**
- * The game board component.
- * Renders a GRID_SIZE x GRID_SIZE grid of Cell components.
- * Reads snake and food position from Redux store.
+ * Authentic Nokia GameBoard
+ * Purely the grid of cells. Borders are handled by the parent screen container.
  */
 const GameBoard: React.FC = () => {
   const snake = useAppSelector(state => state.game.snake);
   const food = useAppSelector(state => state.game.food);
+  const direction = useAppSelector(state => state.game.direction);
 
-  // Pre-compute a lookup set for fast cell type checking
-  const cellTypes = useMemo(() => {
-    const map = new Map<string, 'snake_head' | 'snake_body' | 'food'>();
+  // Pre-compute lookup map for cells
+  const cellMap = useMemo(() => {
+    const map = new Map<string, CellInfo>();
 
     // Mark food
-    map.set(`${food.x},${food.y}`, 'food');
+    map.set(`${food.x},${food.y}`, {type: 'food'});
 
     // Mark snake segments
     snake.forEach((segment, index) => {
       const key = `${segment.x},${segment.y}`;
-      map.set(key, index === 0 ? 'snake_head' : 'snake_body');
+      map.set(key, {
+        type: index === 0 ? 'snake_head' : 'snake_body',
+      });
     });
 
     return map;
   }, [snake, food]);
 
-  // Render the grid row by row
+  // Render the grid
   const rows = useMemo(() => {
     const grid = [];
     for (let y = 0; y < GRID_SIZE; y++) {
       const row = [];
       for (let x = 0; x < GRID_SIZE; x++) {
-        const type = cellTypes.get(`${x},${y}`) || 'empty';
-        row.push(<Cell key={`${x}-${y}`} type={type} />);
+        const info = cellMap.get(`${x},${y}`);
+        row.push(
+          <Cell 
+            key={`${x}-${y}`} 
+            type={info?.type || 'empty'} 
+            direction={info?.type === 'snake_head' ? direction : undefined}
+          />
+        );
       }
       grid.push(
         <View key={`row-${y}`} style={styles.row}>
@@ -45,34 +57,21 @@ const GameBoard: React.FC = () => {
       );
     }
     return grid;
-  }, [cellTypes]);
+  }, [cellMap, direction]);
 
   return (
-    <View style={styles.boardContainer}>
-      <View style={styles.screenBezel}>
-        <View style={styles.board}>{rows}</View>
-      </View>
+    <View style={styles.board}>
+      {rows}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  boardContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  screenBezel: {
-    backgroundColor: Colors.screenBgDark,
-    borderRadius: 8,
-    padding: 6,
-    borderWidth: 2,
-    borderColor: '#6A7A0A',
-  },
   board: {
     width: BOARD_SIZE,
     height: BOARD_SIZE,
     backgroundColor: Colors.screenBg,
-    borderRadius: 4,
+    // Ensure the grid is perfectly contained
     overflow: 'hidden',
   },
   row: {
